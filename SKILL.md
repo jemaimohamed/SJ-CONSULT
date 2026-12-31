@@ -11,14 +11,16 @@ Sert à contrôler ou préparer des Bewehrungspläne allemands, et à répondre 
 
 - **[ISB p.x]** : Institut für Stahlbetonbewehrung, *Bewehren von Stahlbetontragwerken*, Arbeitsblätter, état 06/2019. Page PDF = page imprimée − 2.
 - **[Beer p.x]** : K. Beer, *Bewehren nach DIN EN 1992-1-1 (EC2)*, 7e éd., 2019. Page PDF = page imprimée + 12.
-- **[Norme]** : règle connue de la norme mais absente des deux livres. La signaler « à vérifier dans la norme ».
+- **[BT p.x]** : Schneider/Goris, *Bautabellen für Ingenieure*, 20e éd., 2012. Page PDF = page imprimée + 353 au chapitre 5, + 957 au chapitre 10, 14.45 = PDF 1494. Annexe allemande, mais antérieure au NA:2013-04 et aux A1 de 2015 : complément seulement. Le texte extrait du scan est peu fiable, lire les nombres sur l'image.
+- **[FEB p.x]** : FEBELCEM/infobeton, *Comment calculer avec l'Eurocode 2 ?*, 2017. Page PDF = page imprimée. **Annexe belge** : méthode et vocabulaire français seulement, jamais ses valeurs (voir plus bas).
+- **[Norme]** : règle connue de la norme mais absente de ces livres. La signaler « à vérifier dans la norme ».
 
-Les PDF ne sont pas joints à ce skill. Les chercher dans `/mnt/project-files/references/`, sinon parmi les fichiers de la conversation. S'ils sont là, ouvrir la page citée avant de signaler un écart important : les schémas ne sortent pas en texte, il faut regarder la page en image. S'ils manquent, travailler avec les règles ci-dessous et le dire.
+Les PDF ne sont pas joints à ce skill. Les chercher dans `/mnt/project-files/references/` (les Bautabellen sont dans `/mnt/project-files/`), sinon parmi les fichiers de la conversation. S'ils sont là, ouvrir la page citée avant de signaler un écart important : les schémas ne sortent pas en texte, il faut regarder la page en image. S'ils manquent, travailler avec les règles ci-dessous et le dire.
 
-Ordre de priorité : prescriptions du projet et Statik, puis norme en vigueur, puis ISB, puis Beer. Les livres précisent eux-mêmes que la norme prime.
+Ordre de priorité : prescriptions du projet et Statik, puis norme en vigueur, puis ISB, puis Beer, puis BT. Les livres précisent eux-mêmes que la norme prime.
 
 ### Édition applicable
-Les deux livres suivent DIN EN 1992-1-1:2011-01 + A1:2015-03 avec NA:2013-04 + NA/A1:2015-12. Le Bade-Wurtemberg citait encore ces éditions dans sa VwV TB en vigueur depuis le 12.01.2026, avec DIN 1045-1 à -4 et -1000:2023-08. Une DIN EN 1992-1-1:2025-09 (2e génération) est publiée : ses règles d'ancrage et de recouvrement diffèrent, ne jamais mélanger les deux. Relever l'édition écrite au cartouche, puis vérifier en ligne ce que le Land du projet a introduit, car cela change. Les livres sont antérieurs à DIN 1045:2023-08 : pour la classe de béton et les BBQ-Klassen, suivre la norme.
+ISB et Beer suivent DIN EN 1992-1-1:2011-01 + A1:2015-03 avec NA:2013-04 + NA/A1:2015-12. Le Bade-Wurtemberg citait encore ces éditions dans sa VwV TB en vigueur depuis le 12.01.2026, avec DIN 1045-1 à -4 et -1000:2023-08. Une DIN EN 1992-1-1:2025-09 (2e génération) est publiée : ses règles d'ancrage et de recouvrement diffèrent, ne jamais mélanger les deux. Relever l'édition écrite au cartouche, puis vérifier en ligne ce que le Land du projet a introduit, car cela change. Les livres sont antérieurs à DIN 1045:2023-08 : pour la classe de béton et les BBQ-Klassen, suivre la norme.
 
 ### Erreurs connues dans les livres : ne pas les reprendre
 | Endroit | Imprimé | À retenir |
@@ -30,6 +32,20 @@ Les deux livres suivent DIN EN 1992-1-1:2011-01 + A1:2015-03 avec NA:2013-04 + N
 | Beer p.308, tab. 4.3 | treillis Q en adhérence médiocre = valeurs de la bonne | valeurs « mäßig » [ISB p.103, 105], ou script |
 | Beer p.226 | 2 épingles/m² | 4/m², sauf dispense du § 8 |
 | ISB p.11 | 4ø16 = 8,4 cm² | 8,04 cm² |
+
+### Valeurs belges de FEB : ne pas les appliquer à un plan allemand
+Si un plan ou une note montre une valeur de la colonne du milieu, soupçonner un calcul fait avec une autre annexe et poser la question.
+
+| Sujet | Belgique [FEB] | Allemagne |
+|---|---|---|
+| Δcdev coulé en place | 10 mm (p.31-32) | 15 mm, 10 en XC1 |
+| Pas des barres de dalle | 2,5h ≤ 400 ; secondaires 3h ≤ 450 (p.48) | 150 à 250 ; 250 |
+| As,max | 0,04 Ac hors recouvrements (p.48, 66, 91) | poutre 0,08 Ac ; poteau 0,09 Ac |
+| As,min en flexion | 0,26·fctm/fyk·bt·d ≥ 0,0013·bt·d (p.48) | moment de fissuration, § 7 |
+| ρw,min | 0,08·√fck/fyk (p.66) | 0,16·fctm/fyk |
+| Poteau | 0,10·NEd/fyd, cadres à 15ø (p.91) | 0,15·NEd/fyd, cadres à 12ø |
+| Voile vertical | 0,002 Ac, pas min(3h ; 400) (p.92) | 0,0015 ou 0,003 Ac, pas min(2h ; 300) |
+| Tableaux vRd,c, vRd,max, fissuration | p.35, 45, 67, 118-119 | formules de l'annexe allemande |
 
 ## 2. Méthode
 
@@ -64,8 +80,14 @@ Gel et chimie, béton min. : XF1 C25/30 ; XF2 et XF3 C25/30 LP ou C35/45 ; XF4 C
 - Parking circulé : protection de surface supplémentaire. Sels de déverglaçage : vérifier XD3 avec XF2 ou XF4, XF1 ne couvre pas les sels.
 - Humidité (alcali-réaction) : WO, WF, WA, WS. Les deux livres écrivent WO avec la lettre O ; « W0 » avec zéro se rencontre aussi, ne pas le compter comme une erreur. Élément dont la plus petite dimension dépasse 0,80 m : WF au moins.
 - wk : 0,4 mm en X0/XC1, 0,3 mm en XC2 à XC4, XD, XS [ISB p.80]. Cuvelage (WU) : valeur du projet.
+- Fissuration sans calcul direct [BT 5.95-5.98] : øs* = wk·3,48·10⁶/σs² (mm, N/mm²), à corriger par fct,eff/2,9 en cas de retrait ou déformation bridés. Exemple wk = 0,3 : ø26 à σs = 200, ø18 à 240, ø13 à 280. Dalle h ≤ 20 cm en XC1, en flexion sans traction notable : pas de vérification.
+- Si le calcul suppose une fissuration précoce (fct,eff réduit, souvent 0,5 fctm), l'hypothèse doit figurer sur les plans, car elle impose le choix du béton. Son absence est à signaler.
 
-Feu, si la Statik ou le plan donne une classe : comparer l'axe a = cv + øcadre + ø/2 aux tableaux de [Beer p.306]. Pour DIN EN 1992-1-2, vérifier dans la norme.
+Feu, si la Statik ou le plan donne une classe : comparer l'axe a = cv + øcadre + ø/2 aux tableaux de [Beer p.306] et [BT 10.95-10.99], puis vérifier dans DIN EN 1992-1-2/NA. Repères en mm, dimension/a :
+- Dalle sur deux appuis, un sens : REI 30 60/10 ; REI 60 80/20 ; REI 90 100/30 ; REI 120 120/40. Portée dans deux sens, ly/lx ≤ 1,5, quatre bords appuyés : a = 10/10/15/20.
+- Plancher-dalle : REI 60 180/15 ; REI 90 200/25 ; REI 120 200/35.
+- Poteau exposé sur plusieurs faces, R 90 : 200/31 ou 300/25 si µfi = 0,2 ; 300/45 ou 400/38 si 0,5 ; 350/53 ou 450/40 si 0,7. La note 1 du tableau impose alors 8 barres au moins pour 450/40.
+- Poutre : [BT 10.97] isostatique, [BT 10.98] continue. Barres d'angle en une seule nappe : a latéral + 10 mm. Poutre continue dès R 90 : prolonger les chapeaux sur 0,3 leff.
 
 ## 4. Mandrins de cintrage D [ISB p.109-110]
 
@@ -129,7 +151,9 @@ Treillis standard, 6,00 × 2,30 m (Q636 : 2,35 m), section longitudinale / trans
 **Toutes barres** : espace libre ≥ max(20 mm ; ø) ; granulat dg > 16 : ≥ dg + 5 mm [ISB p.108]. Laisser des passages de vibration.
 
 **Poutres** [ISB p.110-115]
-- As,min = fctm·Wc/(fyk·z) ; As,max = 0,08 Ac, recouvrements compris.
+- As,min = fctm·Wc/(fyk·z), z ≈ 0,9d ; As,max = 0,08 Ac, recouvrements compris. fctm = 0,3·fck^(2/3), soit 2,2 / 2,6 / 2,9 / 3,2 / 3,5 pour C20 à C40.
+- Cadres minimaux : Asw/s ≥ ρw,min·bw avec ρw,min = 0,16·fctm/fyk, soit 0,83 ‰ en C25, 0,93 ‰ en C30, 1,02 ‰ en C35 [BT 5.115]. Vérifiable sans Statik.
+- Poutre h ≤ 200 mm et VEd ≤ VRd,c : pas des cadres jamais exigé sous 150 mm [BT 5.115].
 - Armature minimale en travée d'appui à appui, et au moins 25 % de l'armature de travée sur appui. En chapeau d'about peu encastré : 25 % du moment de travée, sur 0,25 de la portée.
 - Pas maximal des cadres (≤ C50/60), long. / transv. : VEd ≤ 0,3 VRd,max : min(0,7h ; 300) / min(h ; 800) ; ≤ 0,6 : min(0,5h ; 300) / min(h ; 600) ; au-delà : min(0,25h ; 200) / min(h ; 600). Sans Statik, contrôler la première ligne et poser la question.
 - La moitié au moins de l'effort tranchant repris par des cadres.
@@ -140,6 +164,8 @@ Treillis standard, 6,00 × 2,30 m (Q636 : 2,35 m), section longitudinale / trans
 - Épaisseur min. 70 mm ; 160 mm avec barres relevées ; 200 mm avec cadres ou poinçonnement.
 - Pas max. des barres principales : 250 mm si h ≥ 250, 150 mm si h ≤ 150, interpoler. Transversales : 250 mm.
 - Transversale ≥ 20 % de la principale.
+- As,min comme pour les poutres. Exemple : h = 21, d = 18 cm, C20/25 : 2,0 cm²/m. En chapeau sur appuis intermédiaires : au moins ¼ de chaque travée ; console : toute la longueur. Dispenses possibles pour fondations et sens secondaire [BT 5.112].
+- Dalle avec armature d'effort tranchant nécessaire : minimum 0,6 fois celui d'une poutre ; b/h < 4 : règles des poutres [BT 5.117].
 - 50 % au moins de l'armature de travée ancrée sur l'appui d'about ; chapeau ≥ 25 % de la travée sur 0,2 de la portée [ISB], 0,25 par prudence [Beer]. Décalage al = 1,0 d sans armature d'effort tranchant.
 - Bord libre : épingles (Steckbügel) avec branches ≥ 2h et barres longitudinales. Dispense pour fondations et éléments intérieurs courants.
 - Trémies : reporter de chaque côté la moitié des barres coupées, prolongées de l'ancrage.
@@ -158,9 +184,10 @@ Treillis standard, 6,00 × 2,30 m (Q636 : 2,35 m), section longitudinale / trans
 - Cadres ø ≥ max(6 mm ; ø/4) ; ≥ 12 mm si ø > 32 ou paquets øn ≥ 28. Pas ≤ min(12ø min ; petit côté ; 300 mm).
 - Pas × 0,6 au-dessus et au-dessous d'une dalle ou poutre sur une hauteur égale au grand côté, et dans les recouvrements de barres ø > 14.
 - Barre à plus de 15 øcadre de l'angle, ou plus de 5 barres par angle : cadre ou épingle en plus, au double du pas au maximum.
-- Cadres fermés par crochets à 150°. Équerres à 90° seulement si les fermetures sont décalées, avec une mesure de plus (ø + 2 mm, retour de 15ø, pas divisé par deux ou fils soudés).
+- Cadres fermés par crochets à 150° ; 135° aussi admis selon [BT 5.120, note], à confirmer dans la norme avant de le refuser. Équerres à 90° seulement si les fermetures sont décalées, avec une mesure de plus (ø + 2 mm, retour de 15ø, pas divisé par deux ou fils soudés).
 
 **Voile** (b > 4h) [ISB p.122-124]
+- Épaisseur min. d'un voile armé coulé en place, ≥ C16/20 : 12 cm, ou 10 cm sous dalle continue ; préfabriqué : 10 et 8 cm [BT 5.120].
 - Vertical, total des deux faces : ≥ max(0,15·NEd/fyd ; 0,0015 Ac) ; élancé ou |NEd| ≥ 0,3 fcd·Ac : ≥ 0,003 Ac ; ≤ 0,04 Ac (0,08 aux recouvrements). Moitié par face.
 - Horizontal : ≥ 20 % du vertical, 50 % dans les cas élancés ou très chargés ; ø ≥ ¼ de l'ø vertical ; de préférence à l'extérieur.
 - Voile-poutre : ≥ max(1,5 cm²/m ; 0,00075 Ac) par face et par sens.
@@ -173,6 +200,10 @@ Treillis standard, 6,00 × 2,30 m (Q636 : 2,35 m), section longitudinale / trans
 **Fondations** [Beer p.48-61] : béton de propreté ≥ 5 cm ; attentes de poteau avec l0 compté au-dessus de la reprise réelle (dessus de dalle, pas dessus de semelle).
 
 ## 9. Cohérence du plan
+
+**Mentions attendues sur un Bewehrungsplan** [BT 5.30, 14.45] : cotes principales ; classe de béton et expositions ; type d'acier ; pour chaque Position : nombre, ø, pas, forme, emplacement ; longueurs d'ancrage et de recouvrement ; soudures et coupleurs ; passages de bétonnage ; appuis et distanciers de la nappe haute ; cv et Δc ; traitement des joints ; mandrins ; renvois aux plans liés. Si un plan change, tous les plans touchés doivent être modifiés.
+
+**Notation DIN EN ISO 3766** [BT 14.45 et suivantes] : Position, nombre, ø, pas, puis nappe, par ex. « ① 19ø20-200 ». Des treillis identiques peuvent être groupés, mais la longueur de recouvrement reste indiquée. Tout mandrin plus grand que le minimum doit être coté.
 
 - Titre, coupes, cadres et distanciers donnent la même épaisseur. Recalculer la hauteur des cadres : h − cv haut − cv bas, moins les nappes extérieures éventuelles.
 - Classe de béton, exposition, cnom et wk identiques sur le plan, le tableau des matériaux et le plan le plus récent.
@@ -218,7 +249,14 @@ def cv(cmin_dur, dcdev, d_long, d_cadre=0):
     return max(n(d_cadre), n(d_long)-d_cadre) if d_cadre else n(d_long)
 def as_m(d, pas): return math.pi*d*d/4/pas*10   # cm2/m, pas en mm
 def masse(d, longueur_m): return 0.00617*d*d*longueur_m
+def fctm(fck): return 0.3*fck**(2/3)        # jusqu'à C50/60
+def as_min(h, d, fck, b=1000):              # cm2, section rectangulaire b x h en mm
+    return fctm(fck)*b*h*h/6/(500*0.9*d)/100
+def asw_min(bw, fck): return 0.16*fctm(fck)/500*bw*10   # cm2/m, bw en mm, tous brins
+def phi_lim(wk, sigma_s, fct_eff=2.9):      # mm, retrait bridé
+    return wk*3.48e6/sigma_s**2*fct_eff/2.9
 if __name__ == "__main__":
+    print(round(as_min(210, 180, 20), 1), round(asw_min(300, 30), 2), round(phi_lim(0.3, 200)))
     print(round(l0_barre(16, 30)), round(l0_treillis(8, 3.35, 150, 25)))
 ```
 
